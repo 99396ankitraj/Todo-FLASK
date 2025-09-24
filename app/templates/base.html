@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{% block title %}To-Do{% endblock %}</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body class="min-h-screen bg-gradient-to-b from-slate-900 to-sky-800 text-gray-100">
+<div class="max-w-3xl mx-auto p-6">
+<header class="mb-6">
+<h1 class="text-3xl font-semibold">Simple To‑Do</h1>
+<p class="text-sm text-gray-300">Built with Flask + MongoDB</p>
+</header>
+
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+
+<footer class="mt-8 text-xs text-gray-400">Made with ♥ — tutorial</footer>
+</div>
+</body>
+</html>

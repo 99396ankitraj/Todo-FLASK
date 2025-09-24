@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Edit Task{% endblock %}
+{% block content %}
+<form method="post" class="space-y-4">
+<input name="title" value="{{ task.title }}" class="w-full rounded p-2 bg-slate-800" />
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded bg-sky-600">Save</button>
+<a href="{{ url_for('main.index') }}" class="px-4 py-2 rounded bg-gray-600">Cancel</a>
+</div>
+</form>
+{% endblock %}

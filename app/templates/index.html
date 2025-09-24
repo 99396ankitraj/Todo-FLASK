@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}To‑Do List{% endblock %}
+{% block content %}
+<section class="mb-6">
+<form method="post" class="flex gap-2">
+<input name="title" placeholder="Add new task..." class="flex-1 rounded p-2 bg-slate-800 placeholder-gray-400" />
+<button class="px-4 py-2 rounded bg-sky-600 hover:bg-sky-500">Add</button>
+</form>
+</section>
+
+
+<section>
+<ul class="space-y-2">
+{% for task in tasks %}
+<li class="flex items-center justify-between p-3 rounded bg-slate-800">
+<div class="flex items-center gap-3">
+<form method="post" action="{{ url_for('main.toggle', id=task._id) }}">
+<button class="w-5 h-5 rounded-full border-2" title="toggle">
+{% if task.completed %}
+✓
+{% endif %}
+</button>
+</form>
+<div>
+<div class="{% if task.completed %}line-through text-gray-400{% endif %}">{{ task.title }}</div>
+</div>
+</div>
+
+
+<div class="flex gap-2">
+<a href="{{ url_for('main.edit', id=task._id) }}" class="text-sm px-2 py-1 bg-slate-700 rounded">Edit</a>
+<form method="post" action="{{ url_for('main.delete', id=task._id) }}" onsubmit="return confirm('Delete this task?')">
+<button class="text-sm px-2 py-1 bg-red-600 rounded">Delete</button>
+</form>
+</div>
+</li>
+{% else %}
+<li class="p-3 rounded bg-slate-800 text-gray-400">No tasks yet — add the first one!</li>
+{% endfor %}
+</ul>
+</section>
+{% endblock %}
